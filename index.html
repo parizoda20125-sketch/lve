@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasodifiy oshiqlar 🔐❤️‍🔥</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #571436 0%, #26091b 50%, #11040e 100%);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            padding: 22px 14px 44px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0.3;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.35; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .shell {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.075);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 30px;
+            padding: 28px 22px;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.52);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            font-size: 2.5rem;
+            display: inline-block;
+            animation: pulse 2.3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            background: linear-gradient(90deg, #ffb3c1, #ffe5ec, #ff8fab);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 4px 0;
+        }
+
+        .subtitle {
+            font-size: 0.88rem;
+            color: #ebc5d6;
+            font-weight: 300;
+        }
+
+        /* 4 ta sahifa menyusi */
+        .nav-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 7px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #e7c2d3;
+            padding: 11px 8px;
+            border-radius: 13px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.22s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #ff758f, #ff4d6d);
+            color: #fff;
+            box-shadow: 0 7px 18px rgba(255, 77, 109, 0.36);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .card-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #ffd6e0;
+            margin-bottom: 12px;
+        }
+
+        /* Taymer */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .t-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 13px 6px;
+            text-align: center;
+        }
+
+        .t-box span {
+            display: block;
+            font-size: 1.45rem;
+            font-weight: 700;
+        }
+
+        .t-box small {
+            font-size: 0.7rem;
+            color: #dfb4c7;
+        }
+
+        /* Musiqa */
+        .music-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: linear-gradient(135deg, rgba(255, 117, 143, 0.2), rgba(255, 77, 109, 0.1));
+            border: 1px solid rgba(255, 158, 181, 0.25);
+            border-radius: 20px;
+            padding: 15px 18px;
+            margin-bottom: 18px;
+        }
+
+        .play-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #ff758f, #ff4d6d);
+            color: #fff;
+            font-size: 1.05rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Formalar va tugmalar */
+        label {
+            display: block;
+            font-size: 0.78rem;
+            color: #e8bfd1;
+            margin-top: 11px;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="file"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.86rem;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        select option {
+            background: #270b1d;
+            color: #fff;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff758f, #ff4d6d);
+            border: none;
+            color: #fff;
+            padding: 11px 18px;
+            border-radius: 13px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(255, 77, 109, 0.35);
+        }
+
+        .btn-soft {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 12px;
+        }
+
+        /* Videolar */
+        .video-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .v-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 12px;
+        }
+
+        .v-box video,
+        .v-box iframe {
+            width: 100%;
+            height: 175px;
+            border-radius: 11px;
+            background: #090207;
+            border: none;
+            object-fit: cover;
+        }
+
+        /* Test */
+        .q-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .choice-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            padding: 9px 13px;
+            border-radius: 11px;
+            margin-top: 7px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+
+        .choice-btn.selected {
+            background: linear-gradient(135deg, #ff758f, #ff4d6d);
+            border-color: transparent;
+            font-weight: 600;
+        }
+
+        .result-box {
+            margin-top: 15px;
+            padding: 18px;
+            border-radius: 16px;
+            text-align: center;
+            background: rgba(255, 117, 143, 0.16);
+            border: 1px solid rgba(255, 158, 181, 0.35);
+        }
+
+        /* Chat */
+        .chat-stream {
+            max-height: 330px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.26);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 12px;
+        }
+
+        .msg-bubble {
+            max-width: 78%;
+            padding: 10px 14px;
+            border-radius: 15px;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .msg-me {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #ff758f, #ff4d6d);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg-him {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffe8ef;
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg-meta {
+            font-size: 0.68rem;
+            opacity: 0.78;
+            margin-bottom: 3px;
+        }
+
+        /* Vaucherlar */
+        .voucher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .v-coupon {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px dashed rgba(255, 179, 193, 0.45);
+            border-radius: 15px;
+            padding: 14px;
+        }
+
+        .v-coupon.used {
+            opacity: 0.55;
+            border-style: solid;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 660px) {
+            .nav-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="heartsLayer"></div>
+
+    <div class="shell">
+        <header class="header">
+            <div class="badge">🔐❤️‍🔥</div>
+            <h1>Tasodifiy oshiqlar</h1>
+            <p class="subtitle">27.10.2026 dan boshlangan xotiralar, videolar, testlar va chat</p>
+        </header>
+
+        <nav class="nav-bar">
+            <button class="nav-btn active" onclick="openTab('main', this)">1. Asosiy</button>
+            <button class="nav-btn" onclick="openTab('videos', this)">2. Videolar</button>
+            <button class="nav-btn" onclick="openTab('quiz', this)">3. Testlar</button>
+            <button class="nav-btn" onclick="openTab('chat', this)">4. Chat</button>
+        </nav>
+
+        <!-- 1. ASOSIY SAHIFA -->
+        <section id="tab-main" class="page active">
+            <div class="card">
+                <div class="card-title" style="text-align:center;">27.10.2026 dan beri birgamiz:</div>
+                <div class="timer-grid">
+                    <div class="t-box"><span id="t-days">0</span><small>Kun</small></div>
+                    <div class="t-box"><span id="t-hours">0</span><small>Soat</small></div>
+                    <div class="t-box"><span id="t-mins">0</span><small>Daqiqa</small></div>
+                    <div class="t-box"><span id="t-secs">0</span><small>Soniya</small></div>
+                </div>
+            </div>
+
+            <div class="music-box">
+                <div>
+                    <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; color:#ff9eb5;">Bizning qo‘shiq 🎵</div>
+                    <div style="font-size:1.05rem; font-weight:700; margin-top:2px;">Душа моя полна</div>
+                </div>
+                <button class="play-btn" id="musicToggle" onclick="toggleMusic()">▶</button>
+                <audio id="bgAudio" loop>
+                    <source src="dusha.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Nega aynan sen? ✨</div>
+                <p id="loveReason" style="font-size:0.9rem; color:#ffe5ec; min-height:24px; line-height:1.5;">
+                    Tugmani bosing va yangi sababni ko‘ring.
+                </p>
+                <div class="btn-row">
+                    <button class="btn-primary" onclick="pickReason()">Yangi sabab chiqarish</button>
+                    <button class="btn-soft" onclick="goNav('chat', 3)">Chatga o‘tish 💬</button>
+                    <button class="btn-soft" onclick="goNav('quiz', 2)">Test yechish 🎮</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Maxsus sovg‘a kuponlari (Cookie’da saqlanadi)</div>
+                <div class="voucher-grid" id="voucherList"></div>
+            </div>
+        </section>
+
+        <!-- 2. VIDEOLAR SAHIFASI (KO'P VIDEO QO'SHISH) -->
+        <section id="tab-videos" class="page">
+            <div class="card">
+                <div class="card-title">Yangi video qo‘shish (cheklovsiz)</div>
+                <label>Video sarlavhasi</label>
+                <input type="text" id="vidName" placeholder="Masalan: Birga tushgan ilk video yoki sayr">
+
+                <label>YouTube / Embed havola (sayt yopilganda ham saqlanib qoladi)</label>
+                <input type="text" id="vidUrlInput" placeholder="https://www.youtube.com/watch?v=... yoki embed havola">
+
+                <label>Yoki papkadagi/qurilmadagi video fayl nomi (.mp4)</label>
+                <input type="text" id="vidLocalName" placeholder="Masalan: video2.mp4">
+
+                <label>Yoki hozircha telefonda/kompyuterda video fayl tanlash</label>
+                <input type="file" id="vidFileInput" accept="video/*">
+
+                <div class="btn-row">
+                    <button class="btn-primary" onclick="addVideoToGallery()">Galereyaga qo‘shish</button>
+                </div>
+                <p id="vidMsg" style="margin-top:8px; font-size:0.82rem; color:#ffd6e0;"></p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Videolar galereyasi (<span id="vidCount">0</span>)</div>
+                <div class="video-list" id="videoGallery"></div>
+            </div>
+        </section>
+
+        <!-- 3. TESTLAR SAHIFASI -->
+        <section id="tab-quiz" class="page">
+            <div class="card">
+                <div class="card-title">Test yechish va moslikni tekshirish</div>
+                <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
+                    <button class="btn-soft" onclick="changeQuizFilter('all')">Barchasi</button>
+                    <button class="btn-soft" onclick="changeQuizFilter('Men')">Men tuzgan</button>
+                    <button class="btn-soft" onclick="changeQuizFilter('U')">U tuzgan</button>
+                </div>
+
+                <div id="quizPlayArea"></div>
+
+                <div class="btn-row">
+                    <button class="btn-primary" onclick="scoreQuiz()">Natijani hisoblash 🔐❤️‍🔥</button>
+                    <button class="btn-soft" onclick="clearQuizAnswers()">Tozalash</button>
+                </div>
+                <div id="quizScoreBox"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Yangi test savoli yaratish</div>
+                <div class="grid-2">
+                    <div>
+                        <label>Kim tuzyapti?</label>
+                        <select id="qAuthor">
+                            <option value="Men">Men</option>
+                            <option value="U">U</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>To‘g‘ri variant</label>
+                        <select id="qCorrect">
+                            <option value="0">1-variant</option>
+                            <option value="1">2-variant</option>
+                            <option value="2">3-variant</option>
+                            <option value="3">4-variant</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Savol matni</label>
+                <input type="text" id="qText" placeholder="Savolni kiriting...">
+
+                <div class="grid-2">
+                    <div><label>1-variant</label><input type="text" id="qO0" placeholder="Variant 1"></div>
+                    <div><label>2-variant</label><input type="text" id="qO1" placeholder="Variant 2"></div>
+                    <div><label>3-variant</label><input type="text" id="qO2" placeholder="Variant 3"></div>
+                    <div><label>4-variant</label><input type="text" id="qO3" placeholder="Variant 4"></div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn-primary" onclick="addQuizQuestion()">Savolni saqlash</button>
+                    <button class="btn-soft" onclick="copyQuizJson()">Test kodini nusxalash</button>
+                </div>
+                <p id="qStatusText" style="margin-top:8px; font-size:0.82rem; color:#ffd6e0;"></p>
+            </div>
+        </section>
+
+        <!-- 4. CHAT SAHIFASI -->
+        <section id="tab-chat" class="page">
+            <div class="card">
+                <div class="card-title">Yozishmalar (Chat)</div>
+                <div class="chat-stream" id="chatStream"></div>
+
+                <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+                    <button class="btn-soft" onclick="quickMsg('Sog‘indim 🔐❤️‍🔥')">Sog‘indim 🔐❤️‍🔥</button>
+                    <button class="btn-soft" onclick="quickMsg('Душа моя полна 🎵')">Душа моя полна 🎵</button>
+                    <button class="btn-soft" onclick="quickMsg('Bugun ko‘rishamizmi? ✨')">Bugun ko‘rishamizmi? ✨</button>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <label>Kim yozyapti?</label>
+                        <select id="chatSender">
+                            <option value="Men">Men</option>
+                            <option value="U">U</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Xabar matni</label>
+                        <input type="text" id="chatInput" placeholder="Xabar yozing..." onkeydown="if(event.key==='Enter') sendChatMsg()">
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn-primary" onclick="sendChatMsg()">Yuborish</button>
+                    <button class="btn-soft" onclick="exportChatCode()">Chatni nusxalash</button>
+                    <button class="btn-soft" onclick="clearChatHistory()">Chatni tozalash</button>
+                </div>
+                <p id="chatStatus" style="margin-top:8px; font-size:0.82rem; color:#ffd6e0;"></p>
+            </div>
+        </section>
+
+        <div class="footer">27.10.2026 • Tasodifiy oshiqlar • 🔐❤️‍🔥</div>
+    </div>
+
+    <script>
+        // Cookie + localStorage yordamchi funksiyalari (365 kun saqlanadi)
+        function writeStore(key, obj) {
+            const raw = JSON.stringify(obj);
+            try { localStorage.setItem(key, raw); } catch (e) {}
+            const encoded = encodeURIComponent(raw);
+            if (encoded.length < 3600) {
+                document.cookie = `${key}=${encoded}; max-age=${60 * 60 * 24 * 365}; path=/; SameSite=Lax`;
+            }
+        }
+
+        function readStore(key, fallback) {
+            try {
+                const ls = localStorage.getItem(key);
+                if (ls) return JSON.parse(ls);
+            } catch (e) {}
+            const parts = document.cookie.split('; ');
+            for (const p of parts) {
+                if (p.startsWith(key + '=')) {
+                    try {
+                        return JSON.parse(decodeURIComponent(p.slice(key.length + 1)));
+                    } catch (e) {}
+                }
+            }
+            return fallback;
+        }
+
+        // 1. Taymer (27.10.2026)
+        const startDate = new Date(2026, 9, 27, 0, 0, 0);
+        function updateTimer() {
+            const diff = Math.max(0, new Date() - startDate);
+            document.getElementById('t-days').innerText = Math.floor(diff / 86400000);
+            document.getElementById('t-hours').innerText = Math.floor((diff / 3600000) % 24);
+            document.getElementById('t-mins').innerText = Math.floor((diff / 60000) % 60);
+            document.getElementById('t-secs').innerText = Math.floor((diff / 1000) % 60);
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // 2. Musiqa
+        const bgAudio = document.getElementById('bgAudio');
+        const musicToggle = document.getElementById('musicToggle');
+        let isMusicPlaying = false;
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgAudio.pause();
+                musicToggle.innerText = '▶';
+            } else {
+                bgAudio.play().catch(() => {
+                    alert("Musiqa chalishi uchun 'index.html' yoniga 'dusha.mp3' faylini joylashtiring.");
+                });
+                musicToggle.innerText = '⏸';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        // 3. Sahifalar orasida o'tish
+        function openTab(tabId, btnEl) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
+            if (tabId === 'videos') renderVideos();
+            if (tabId === 'quiz') renderQuiz();
+            if (tabId === 'chat') renderChat();
+        }
+
+        function goNav(tabId, index) {
+            openTab(tabId, document.querySelectorAll('.nav-btn')[index]);
+        }
+
+        // Sabablar & Vaucherlar
+        const reasons = [
+            "Chunki sening kulging har qanday charchoqni unutdiradi 🔐❤️‍🔥",
+            "Chunki bizning tasodifimiz eng chiroyli voqeaga aylangan ✨",
+            "Chunki 'Душа моя полна' yangraganda xayolimga birinchi sen kelasan 🎵",
+            "Chunki sen bilan har bir kun o‘zgacha ma’noga ega 💖"
+        ];
+        function pickReason() {
+            document.getElementById('loveReason').innerText = reasons[Math.floor(Math.random() * reasons.length)];
+        }
+
+        const defaultVouchers = [
+            { id: 'v1', title: 'Kechki sayr huquqi', desc: 'Istalgan vaqtda birga sayrga chiqish', used: false },
+            { id: 'v2', title: 'Kino va shirinlik', desc: 'Sevimli film va shirinlik bilan oqshom', used: false },
+            { id: 'v3', title: 'Maxsus iltimos', desc: 'Bir marta beriladigan maxsus kupon', used: false }
+        ];
+        let vouchers = readStore('to_vouchers_cookie_v1', defaultVouchers);
+
+        function renderVouchers() {
+            const wrap = document.getElementById('voucherList');
+            wrap.innerHTML = vouchers.map(v => `
+                <div class="v-coupon ${v.used ? 'used' : ''}">
+                    <div style="font-weight:700; font-size:0.9rem; color:#ffe5ec;">${v.title}</div>
+                    <div style="font-size:0.78rem; color:#e5bfd0; margin:4px 0 10px;">${v.desc}</div>
+                    <button class="btn-soft" onclick="toggleVoucher('${v.id}')">${v.used ? 'Ishlatilgan (qaytarish)' : 'Faollashtirish'}</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleVoucher(id) {
+            vouchers = vouchers.map(v => v.id === id ? { ...v, used: !v.used } : v);
+            writeStore('to_vouchers_cookie_v1', vouchers);
+            renderVouchers();
+        }
+
+        // 4. Ko'p video galereya
+        const defaultVideos = [
+            { id: 1, title: 'Birinchi video (video1.mp4)', kind: 'local', src: 'video1.mp4' }
+        ];
+        let videos = readStore('to_videos_cookie_v1', defaultVideos);
+
+        function parseVideoLink(raw) {
+            if (!raw) return '';
+            if (raw.includes('watch?v=')) return `https://www.youtube.com/embed/${raw.split('v=')[1].split('&')[0]}`;
+            if (raw.includes('youtu.be/')) return `https://www.youtube.com/embed/${raw.split('youtu.be/')[1].split('?')[0]}`;
+            return raw;
+        }
+
+        function addVideoToGallery() {
+            const title = document.getElementById('vidName').value.trim() || 'Yangi video';
+            const urlRaw = document.getElementById('vidUrlInput').value.trim();
+            const localName = document.getElementById('vidLocalName').value.trim();
+            const fileObj = document.getElementById('vidFileInput').files[0];
+            const msg = document.getElementById('vidMsg');
+
+            if (urlRaw) {
+                videos.unshift({ id: Date.now(), title, kind: 'embed', src: parseVideoLink(urlRaw) });
+                writeStore('to_videos_cookie_v1', videos);
+                msg.innerText = "Video havola qo‘shildi va saqlandi!";
+            } else if (localName) {
+                videos.unshift({ id: Date.now(), title, kind: 'local', src: localName });
+                writeStore('to_videos_cookie_v1', videos);
+                msg.innerText = "Fayl nomi qo‘shildi va saqlandi!";
+            } else if (fileObj) {
+                videos.unshift({ id: Date.now(), title, kind: 'blob', src: URL.createObjectURL(fileObj) });
+                msg.innerText = "Video fayl galereyaga qo‘shildi!";
+            } else {
+                msg.innerText = "Havola, fayl nomi yoki video fayl kiriting.";
+                return;
+            }
+
+            document.getElementById('vidName').value = '';
+            document.getElementById('vidUrlInput').value = '';
+            document.getElementById
